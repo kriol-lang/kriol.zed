@@ -1,0 +1,19 @@
+==================|
+Line and block comments
+==================|
+
+// linha
+/* bloku
+   di komentariu */
+int a = 1; // fin
+
+---|
+
+(source_file
+  (line_comment)
+  (block_comment)
+  (variable_declaration
+    (primitive_type)
+    (identifier)
+    (integer))
+  (line_comment))

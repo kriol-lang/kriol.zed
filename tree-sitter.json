@@ -1,0 +1,18 @@
+{
+  "grammars": [
+    {
+      "name": "kriol",
+      "camelcase": "Kriol",
+      "scope": "source.kriol",
+      "path": ".",
+      "file-types": ["kr", "kriol"],
+      "highlights": "languages/kriol/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Kriol grammar for tree-sitter",
+    "links": {"repository": "https://github.com/kriol-lang/zed-kriol"}
+  }
+}

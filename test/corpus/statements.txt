@@ -1,0 +1,263 @@
+==================|
+If without parentheses
+==================|
+
+si nota < 0 {
+    kebra;
+} sinon si nota == 0 {
+    kontinua;
+} sinon {
+    divolvi;
+}
+
+---|
+
+(source_file
+  (if_statement
+    (binary_expression
+      (identifier)
+      (integer))
+    (block
+      (break_statement))
+    (else_clause
+      (if_statement
+        (binary_expression
+          (identifier)
+          (integer))
+        (block
+          (continue_statement))
+        (else_clause
+          (block
+            (return_statement)))))))
+
+==================|
+If with parentheses and initializer
+==================|
+
+si (int n = 3; n > 2) {
+    mostraln(n);
+}
+
+si int m = 1; m > 0 {
+    mostraln(m);
+}
+
+---|
+
+(source_file
+  (if_statement
+    (condition_initializer
+      (primitive_type)
+      (identifier)
+      (integer))
+    (binary_expression
+      (identifier)
+      (integer))
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (identifier))))))
+  (if_statement
+    (condition_initializer
+      (primitive_type)
+      (identifier)
+      (integer))
+    (binary_expression
+      (identifier)
+      (integer))
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (identifier)))))))
+
+==================|
+For loops
+==================|
+
+pa int i = 0; i < 3; i += 1 {
+    mostraln(i);
+}
+
+pa (int j = 0; j < 3; j += 1) {
+    mostraln(j);
+}
+
+pa i = 0; i < 3 {
+    i += 1;
+}
+
+---|
+
+(source_file
+  (for_statement
+    (for_initializer
+      (primitive_type)
+      (identifier)
+      (integer))
+    (binary_expression
+      (identifier)
+      (integer))
+    (assignment_expression
+      (identifier)
+      (integer))
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (identifier))))))
+  (for_statement
+    (for_initializer
+      (primitive_type)
+      (identifier)
+      (integer))
+    (binary_expression
+      (identifier)
+      (integer))
+    (assignment_expression
+      (identifier)
+      (integer))
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (identifier))))))
+  (for_statement
+    (assignment_expression
+      (identifier)
+      (integer))
+    (binary_expression
+      (identifier)
+      (integer))
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (integer))))))
+
+==================|
+While loop
+==================|
+
+nkuantu x > 0 && !feitu {
+    x -= 1;
+}
+
+---|
+
+(source_file
+  (while_statement
+    (binary_expression
+      (binary_expression
+        (identifier)
+        (integer))
+      (unary_expression
+        (identifier)))
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (integer))))))
+
+==================|
+Spia oops sempri
+==================|
+
+spia {
+    ler(18);
+} oops (err) {
+    mostraln(f"erru: {err.mensagem}");
+} sempri {
+    mostraln("fin");
+}
+
+spia {
+    ler(1);
+} oops err {
+}
+
+spia {
+} sempri {
+}
+
+---|
+
+(source_file
+  (spia_statement
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (integer)))))
+    (oops_clause
+      (identifier)
+      (block
+        (expression_statement
+          (call_expression
+            (identifier)
+            (argument_list
+              (fstring
+                (string_content)
+                (interpolation
+                  (field_expression
+                    (identifier)
+                    (identifier)))))))))
+    (sempri_clause
+      (block
+        (expression_statement
+          (call_expression
+            (identifier)
+            (argument_list
+              (string
+                (string_content))))))))
+  (spia_statement
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (integer)))))
+    (oops_clause
+      (identifier)
+      (block)))
+  (spia_statement
+    (block)
+    (sempri_clause
+      (block))))
+
+==================|
+Lansa and divolvi spia
+==================|
+
+fn f() int : Erru {
+    lansa Erru{mensagem = "mal"};
+    divolvi spia g();
+}
+
+---|
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (primitive_type)
+    (type_identifier)
+    (block
+      (throw_statement
+        (record_literal
+          (type_identifier)
+          (field_initializer
+            (identifier)
+            (string
+              (string_content)))))
+      (return_statement
+        (spia_expression
+          (call_expression
+            (identifier)
+            (argument_list)))))))

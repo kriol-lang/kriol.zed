@@ -1,0 +1,148 @@
+==================|
+Function with error type
+==================|
+
+fn konverti(int nota) int : Erru {
+    divolvi nota * 5;
+}
+
+---|
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (primitive_type)
+        (identifier)))
+    (primitive_type)
+    (type_identifier)
+    (block
+      (return_statement
+        (binary_expression
+          (identifier)
+          (integer))))))
+
+==================|
+Function without return type
+==================|
+
+fn ler(int nota) : Erru {
+    int porsentu = spia konverti(nota);
+}
+
+fn inisiu() {
+}
+
+---|
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (primitive_type)
+        (identifier)))
+    (type_identifier)
+    (block
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (spia_expression
+          (call_expression
+            (identifier)
+            (argument_list
+              (identifier)))))))
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (block)))
+
+==================|
+Function returning array
+==================|
+
+fn fila(int[3] a) int[3] {
+    divolvi a;
+}
+
+---|
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (array_type
+          (primitive_type)
+          (array_dimensions
+            (integer)))
+        (identifier)))
+    (array_type
+      (primitive_type)
+      (array_dimensions
+        (integer)))
+    (block
+      (return_statement
+        (identifier)))))
+
+==================|
+Molda declaration and record literal
+==================|
+
+molda Pontu {
+    int x;
+    int[2] y;
+}
+
+Pontu p = Pontu{x = 1, y = [1, 2]};
+mostraln(p.x);
+
+---|
+
+(source_file
+  (molda_declaration
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (primitive_type)
+        (identifier))
+      (field_declaration
+        (array_type
+          (primitive_type)
+          (array_dimensions
+            (integer)))
+        (identifier))))
+  (variable_declaration
+    (type_identifier)
+    (identifier)
+    (record_literal
+      (type_identifier)
+      (field_initializer
+        (identifier)
+        (integer))
+      (field_initializer
+        (identifier)
+        (array_literal
+          (integer)
+          (integer)))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (argument_list
+        (field_expression
+          (identifier)
+          (identifier))))))
+
+==================|
+Import
+==================|
+
+inpristan "util.kr"
+
+---|
+
+(source_file
+  (import_statement
+    (string
+      (string_content))))

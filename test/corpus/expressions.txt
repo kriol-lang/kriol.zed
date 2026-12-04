@@ -1,0 +1,58 @@
+==================|
+Operator precedence
+==================|
+
+int a = 1 + 2 * 3 - -4 % 5;
+bool b = a < 3 || a >= 4 && a != 5;
+int c = a & 1 | a ^ 2 | ~a;
+a = b = c;
+
+---|
+
+(source_file
+  (variable_declaration
+    (primitive_type)
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (integer)
+        (binary_expression
+          (integer)
+          (integer)))
+      (binary_expression
+        (unary_expression
+          (integer))
+        (integer))))
+  (variable_declaration
+    (primitive_type)
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (identifier)
+        (integer))
+      (binary_expression
+        (binary_expression
+          (identifier)
+          (integer))
+        (binary_expression
+          (identifier)
+          (integer)))))
+  (variable_declaration
+    (primitive_type)
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (identifier)
+          (integer))
+        (binary_expression
+          (identifier)
+          (integer)))
+      (unary_expression
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (assignment_expression
+        (identifier)
+        (identifier)))))
