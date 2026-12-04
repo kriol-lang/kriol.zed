@@ -1,2 +1,4 @@
 grammars/
 *.wasm
+node_modules/
+.cache/

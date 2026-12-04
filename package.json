@@ -1,0 +1,10 @@
+{
+  "name": "kriol-zed",
+  "private": true,
+  "scripts": {
+    "test": "test/run.sh"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "0.27.2"
+  }
+}

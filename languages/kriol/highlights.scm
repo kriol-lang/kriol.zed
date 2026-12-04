@@ -116,9 +116,19 @@
   (float)
 ] @number
 
+(string) @string
+
+(fstring
+  [
+    "f\""
+    "f'"
+    "\""
+    "'"
+  ] @string)
+
 [
-  (string)
-  (fstring)
+  (fstring_text_double)
+  (fstring_text_single)
 ] @string
 
 (interpolation
@@ -128,6 +138,7 @@
 (comment) @comment
 
 [
+  "="
   "+"
   "-"
   "*"
