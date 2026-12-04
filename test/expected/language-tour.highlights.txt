@@ -37,3 +37,6 @@
 49:12 variable.parameter err
 51:6 keyword.exception sempri
 52:8 function.builtin sai
+31:32 string "
+33:17 string nomi: 
+33:29 string '
