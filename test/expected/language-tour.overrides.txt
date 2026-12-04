@@ -1,0 +1,4 @@
+2:0 comment // komentariu di linha
+28:17 string 'Kriol'
+31:17 string f"n {n} x {p.x}"
+33:15 string f'nomi: {nomi}'

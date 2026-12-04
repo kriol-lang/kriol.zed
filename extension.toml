@@ -1,0 +1,11 @@
+id = "kriol"
+name = "Kriol"
+description = "Kriol language support: syntax highlighting, brackets, indentation and outline."
+version = "0.1.0"
+schema_version = 1
+authors = ["Kidiatoliny"]
+repository = "https://github.com/kriol-lang/kriol.zed"
+
+[grammars.kriol]
+repository = "https://github.com/kriol-lang/kriol-tree-sitter"
+rev = "71a1b12e18df9ec1ca0872e6442ee97ccc7e3bd9"

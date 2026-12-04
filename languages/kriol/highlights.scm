@@ -2,7 +2,48 @@
 
 (type_identifier) @type
 
-(primitive_type) @type.builtin
+(type
+  [
+    "num"
+    "int"
+    "bool"
+    "textu"
+    "i8"
+    "i16"
+    "i32"
+    "i64"
+    "u8"
+    "u16"
+    "u32"
+    "u64"
+    "f32"
+    "f64"
+    "isize"
+    "usize"
+  ] @type.builtin)
+
+(if_variable_declaration_initializer
+  type: _ @type.builtin)
+
+(qualified_access_expression
+  qualifier: [
+    "num"
+    "int"
+    "bool"
+    "textu"
+    "i8"
+    "i16"
+    "i32"
+    "i64"
+    "u8"
+    "u16"
+    "u32"
+    "u64"
+    "f32"
+    "f64"
+    "isize"
+    "usize"
+  ] @type.builtin)
 
 ((type_identifier) @type.builtin
   (#eq? @type.builtin "Erru"))
@@ -10,14 +51,17 @@
 (parameter
   name: (identifier) @variable.parameter)
 
-(field_declaration
+(catch_clause
+  parameter: (identifier) @variable.parameter)
+
+(molda_field_declaration
+  declarator: (identifier) @property)
+
+(record_field_initializer
   name: (identifier) @property)
 
-(field_initializer
-  name: (identifier) @property)
-
-(field_expression
-  field: (identifier) @property)
+(member_access_expression
+  member: (identifier) @property)
 
 (function_declaration
   name: (identifier) @function)
@@ -26,24 +70,16 @@
   function: (identifier) @function)
 
 (call_expression
-  function: (field_expression
-    field: (identifier) @function.method))
+  function: (member_access_expression
+    member: (identifier) @function.method))
 
-(scoped_call
-  name: (identifier) @function)
-
-(scoped_identifier
-  name: (identifier) @function)
+(call_expression
+  function: (qualified_access_expression
+    member: (identifier) @function))
 
 ((call_expression
   function: (identifier) @function.builtin)
   (#any-of? @function.builtin "mostra" "mostraln" "mostran" "toma" "sai" "konfirma" "paniku"))
-
-(molda_declaration
-  name: (_) @type)
-
-(oops_clause
-  error: (identifier) @variable.parameter)
 
 [
   "fn"
@@ -75,44 +111,34 @@
 
 (boolean) @boolean
 
-(integer) @number
+[
+  (integer)
+  (float)
+] @number
 
-(float) @number
+(string) @string
+
+(fstring
+  [
+    "f\""
+    "f'"
+    "\""
+    "'"
+  ] @string)
 
 [
-  (string)
-  (fstring)
+  (fstring_text_double)
+  (fstring_text_single)
 ] @string
-
-(escape_sequence) @string.escape
 
 (interpolation
   "{" @punctuation.special
   "}" @punctuation.special)
 
-[
-  (line_comment)
-  (block_comment)
-] @comment
+(comment) @comment
 
 [
   "="
-  "+="
-  "-="
-  "*="
-  "/="
-  "%="
-  "&="
-  "|="
-  "^="
-  "=="
-  "!="
-  "<"
-  ">"
-  "<="
-  ">="
-  "&&"
-  "||"
   "+"
   "-"
   "*"
@@ -122,8 +148,18 @@
   "|"
   "^"
   "~"
+  "=="
+  "!="
+  "<"
+  "<="
+  ">"
+  ">="
+  "&&"
+  "||"
   "!"
 ] @operator
+
+(assignment_operator) @operator
 
 [
   "."

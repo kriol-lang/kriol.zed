@@ -1,20 +1,10 @@
 {
-  "name": "tree-sitter-kriol",
-  "version": "0.1.0",
-  "description": "Kriol grammar for tree-sitter",
-  "license": "MIT",
-  "main": "bindings/node",
+  "name": "kriol-zed",
+  "private": true,
   "scripts": {
-    "generate": "tree-sitter generate",
-    "test": "tree-sitter test"
+    "test": "test/run.sh"
   },
   "devDependencies": {
-    "tree-sitter-cli": "^0.27.2"
-  },
-  "tree-sitter": [
-    {
-      "scope": "source.kriol",
-      "file-types": ["kr", "kriol"]
-    }
-  ]
+    "tree-sitter-cli": "0.27.2"
+  }
 }

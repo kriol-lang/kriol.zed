@@ -4,4 +4,4 @@
 
 (molda_declaration
   "molda" @context
-  name: (_) @name) @item
+  name: (type_identifier) @name) @item

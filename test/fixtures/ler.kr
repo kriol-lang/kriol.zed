@@ -1,0 +1,20 @@
+fn konverti(int nota) int : Erru {
+    si nota < 0 {
+        lansa Erru{mensagem = f"a nota {nota} é negativa"};
+    }
+    divolvi nota * 5;
+}
+
+fn ler(int nota) : Erru {
+    int porsentu = spia konverti(nota);
+    mostraln(f"nota {nota}: {porsentu}%");
+}
+
+fn inisiu() {
+    spia {
+        ler(18);
+        ler(-3);
+    } oops (err) {
+        mostraln(f"erru: {err.mensagem}");
+    }
+}

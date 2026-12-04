@@ -3,9 +3,9 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "tree-sitter-kriol",
+      "name": "kriol-zed",
       "devDependencies": {
-        "tree-sitter-cli": "^0.27.2",
+        "tree-sitter-cli": "0.27.2",
       },
     },
   },

@@ -1,7 +1,4 @@
-node_modules/
-build/
-*.wasm
-*.dylib
-*.so
 grammars/
-target/
+*.wasm
+node_modules/
+.cache/
